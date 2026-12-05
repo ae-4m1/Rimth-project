@@ -4,7 +4,6 @@
 *Combating desertification and afforesting the UAE desert with self-evolving neural networks.*
 
 - 🌐 الصفحة التعريفية: [kfntest.com/rimth](https://kfntest.com/rimth/)
-- 📊 لوحة القرار الميدانية (التوأم الرقمي الحي): [kfntest.com/liwa](https://kfntest.com/liwa/)
 
 ---
 
