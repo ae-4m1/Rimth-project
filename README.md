@@ -1,11 +1,166 @@
-# مشروع رِمْث — Rimth Project 🌱
+# Rimth Project — مشروع رِمْث 🌱
 
+**Combating desertification and afforesting the UAE desert with self-evolving neural networks**
 **مكافحة التصحّر والتشجير في الصحراء الإماراتية باستخدام شبكات عصبية تتطوّر ذاتيًا**
-*Combating desertification and afforesting the UAE desert with self-evolving neural networks.*
 
-- 🌐 الصفحة التعريفية: [kfntest.com/rimth](https://kfntest.com/rimth/)
+- 🌐 Landing page / الصفحة التعريفية: [kfntest.com/rimth](https://kfntest.com/rimth/)
+
+**Languages:** [English](#english) · [العربية](#العربية)
 
 ---
+
+<a id="english"></a>
+
+# English
+
+## Why "Rimth"?
+
+Rimth (*Haloxylon salicornicum*) is a native desert shrub. It is one of the first plants to bind moving sand. The project follows the same logic: **stabilize the dunes first, then plant trees.** A tree planted on a moving dune gets buried or uprooted. A tree planted on stabilized sand survives and gives shade and cooling.
+
+## The problem
+
+- **Sand encroachment:** in Liwa (Al Dhafra, Abu Dhabi), wind carries sand toward roughly **156°**. The sand buries farms, roads and young seedlings.
+- **Scarce, salty groundwater:** the freshwater lens under the dunes is limited, and it gets saltier toward the sabkha flats.
+- **Extreme heat:** temperatures can pass 48 °C, with sandstorms and droughts.
+- **Costly conventional planting:** irrigation on a fixed schedule uses a lot of water, and few seedlings survive.
+
+## The solution: a digital twin of the desert, run by a brain that learns
+
+We built a **live digital copy** of the Liwa desert from real data:
+- **Terrain:** the SRTM 30 m elevation model, including the dunes and the sabkha.
+- **Climate:** real daily and hourly ERA5 weather from 1980 to today. We use it to compute how much sand the wind can move.
+- **36 real sites** (50×50 m) in interdune corridors, on slopes and crests, in sabkha and at farm edges.
+- **Six native species:** Ghaf, Samar, Rimth, Thumam, Arta and the date palm.
+
+Inside this twin, a **brain made of neural networks** runs the afforestation day by day. Over thousands of generations of evolution it learns the best plan.
+
+---
+
+## How the neural networks work in the desert
+
+### 1) The manager brain: a network that builds itself (NEAT)
+
+Nobody designed the main brain by hand, and its structure is not fixed. It starts as a **population of about 70 networks** with no hidden neurons, and then evolves:
+- **Mutations** add new connections, and add new neurons when the problem needs deeper reasoning.
+- **Speciation** protects different "schools of thought" so one of them can't wipe out the others too early.
+- **Survival of the fittest:** the networks that produce the best plan survive and reproduce.
+
+**Senses (40 inputs)** include:
+- The site type and its position on the dune.
+- Soil moisture and salinity, and groundwater depth.
+- Heat and wind forecasts.
+- How stabilized the dune is, and the risk of sand drift.
+- The traits of each species.
+- Emergency flags.
+- Stress signals sent by the plants themselves.
+
+**Decisions (6 outputs)**:
+1. Should we plant now?
+2. Which species fits this site?
+3. How much surface irrigation?
+4. How much deep irrigation?
+5. Salt leaching.
+6. Installing palm-frond sand fences.
+
+### 2) The reward: stabilization before afforestation
+
+The network learns what we reward it for, and the reward has two phases:
+- **Phase 1 (the base): dune stabilization.**
+  - The network is rewarded for reducing sand drift and for stabilizing moving dunes.
+  - The tools are rows of palm-frond fences and pioneer shrubs (Rimth, Thumam, Arta).
+  - The rows are laid **perpendicular to the wind** (66°↔246°).
+  - A stabilized site shelters the sites downwind of it, up to 2.5 km away.
+- **Phase 2: afforestation.**
+  - The shade and cooling from Ghaf and Samar only count in full on a stabilized dune.
+  - Planting them on moving sand is **penalized**.
+
+**Red lines**, enforced from the first generation:
+- Plant survival of at least 60%.
+- Plant health of at least 70%.
+- No bankruptcy.
+- No species above 25% of the plants, and at least 4 species.
+
+Every brain is tested on **several different real 5-year weather windows**. The **harshest drought window** (2001–2005) is held out: training never sees it. This shows the brain understood the weather instead of memorizing it.
+
+### 3) Plant intelligence: every plant has a small brain
+
+Each species has **its own small neural network** (9 inputs → 5 hidden → 3 outputs). It runs every day at every site and decides:
+- **Opening or closing its stomata:** saving water vs. growing.
+- **Where to put its energy:** deeper roots or more shoots and leaves.
+- **A distress signal** to neighbouring plants, the way mycorrhizal fungal networks do in nature.
+
+The plant brains evolve **side by side** with the manager brain. The manager "hears" the plants' distress signals and learns to respond with irrigation, salt leaching or fences.
+
+### 4) The Research Brain: it reads science and expands itself
+
+A **second, independent brain** works in the background:
+- **It finds the current bottleneck:** thirst, salinity, plants buried by sand, or sand drift.
+- **It searches scientific papers for solutions** (OpenAlex, Semantic Scholar, arXiv), including in other fields:
+  - Aerodynamics: windbreaks with optimal porosity.
+  - Soil microbiology: cyanobacterial biocrust.
+  - Materials: hydrogel and biochar.
+  - Dew harvesting.
+- **It extracts measured values** from paper abstracts, then reduces them with a lab-to-field transfer factor.
+- **It turns them into a safe physics module.** The module's formula is checked mathematically in an isolated sandbox. Any formula that is unrealistic or unreasonably expensive is rejected.
+- **It injects new neurons into the live manager brain:** a new sense and a new decision. They start with weights close to zero, so the current brain behaves exactly as before.
+- **It tests them for 25 generations,** including a test on the hidden drought window.
+  - If the plan improves, the module is **adopted**.
+  - If the plan gets worse, or the brain never uses the new decision, it **rolls back automatically** to the previous version. The idea goes on a "tabu list" so it is never tried again.
+
+### 5) Structural evolution: breaking plateaus
+
+If there is no improvement for more than 50 generations:
+- The chances of adding new neurons and connections **go up**, to as much as ×2.
+- **New neurons get an 18-generation protection period.** During it they can't be deleted, they don't count toward the size penalty, and their weights are tuned more strongly. This gives them a fair chance before selection judges them.
+
+---
+
+## From the brain to the field
+
+The **decision dashboard** turns the winning brain's decisions into plain language for decision makers and farmers:
+- **Impact indicators:**
+  - Share of dunes stabilized.
+  - Reduction in sand drift.
+  - Water saved per 1% of dunes stabilized.
+  - Plant survival.
+  - Cost in AED.
+- **This week's field action plan:**
+  - Where to install palm-frond fence rows, with coordinates.
+  - Where to plant pioneer shrubs, and when Ghaf and Samar are allowed.
+  - The nightly irrigation and salt-leaching schedule for each site.
+- **Visual proof:**
+  - An eye-level 3D view of the site.
+  - A before/after preview.
+  - A printable official report.
+
+### Current simulation results
+
+Compared with irrigation on a fixed schedule (the conventional method):
+
+| Indicator | Brain's plan | Conventional |
+|---|---|---|
+| Dunes stabilized | ~20% | ~4% |
+| Sand drift reduction | ~23% | ~7% |
+| Water per 1% of dunes stabilized | ~77% less | — |
+| Plant survival | ~99% | — |
+
+> **An honest note:** these are **simulation** results. The plant, soil, groundwater and sand-movement physics are simplified models with estimated coefficients. The digital twin is a tool for comparing strategies and choosing the best one; it is not a field guarantee. The plan also uses **more water per surviving plant** than the conventional method, because it plants trees and not only shrubs. That is why we measure the saving per 1% of dunes stabilized.
+
+---
+
+## Data sources
+
+- **Elevation:** SRTM 30 m (OpenTopoData).
+- **Weather:** ERA5 via Open-Meteo.
+- **Roads and farms:** © OpenStreetMap contributors.
+- **Satellite imagery:** Esri World Imagery.
+- **Scientific papers:** OpenAlex, Semantic Scholar and arXiv.
+
+---
+
+<a id="العربية"></a>
+
+# العربية
 
 ## لماذا «رِمْث»؟
 
@@ -149,17 +304,3 @@
 - **الطرق والمزارع:** © OpenStreetMap contributors.
 - **الصور الفضائية:** Esri World Imagery.
 - **الأوراق العلمية:** OpenAlex وSemantic Scholar وarXiv.
-
----
-
-## English summary
-
-**Rimth** — named after *Haloxylon salicornicum*, a native pioneer shrub that binds moving sand — is a live digital twin of the Liwa dunes (Al Dhafra, Abu Dhabi) built on real terrain (SRTM) and real climate (ERA5, 1980–present).
-
-The system has four kinds of networks:
-- **Manager network:** a self-evolving NEAT network (40 senses → 6 decisions) plans planting, irrigation, salt leaching and palm-frond sand fences across 36 real sites. Its reward puts **dune stabilization strictly before afforestation**.
-- **Plant networks:** every native species (Ghaf, Samar, Rimth, Thumam, Arta, date palm) has its own small neural network. It controls stomata and root/shoot allocation and broadcasts stress signals to its neighbours. These networks co-evolve with the manager.
-- **Research Brain:** it reads scientific papers, turns measured effects into sandboxed physics modules, and injects new neurons into the live manager network. A 25-generation trial with a holdout drought window decides whether to adopt the change or roll it back automatically.
-- **Executive dashboard:** it translates the champion's decisions into a weekly plain-Arabic field action plan for municipal planners and farmers.
-
-All results are simulation outputs for comparing strategies, not field guarantees.
